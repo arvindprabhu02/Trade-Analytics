@@ -146,14 +146,14 @@
     .sum-kpi.warn { border-left-color: var(--gold); }
     .sum-kpi.bad { border-left-color: var(--danger); background: var(--danger-soft); }
     .sum-label {
-      font-size: 0.68rem;
+      font-size: 0.67rem;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       color: var(--muted);
       font-weight: 700;
     }
     .sum-val {
-      font-size: 1.05rem;
+      font-size: 1.00rem;
       font-weight: 800;
       color: var(--ink);
       margin-top: 1px;
@@ -241,7 +241,7 @@
       letter-spacing: 0.04em;
     }
     .metric-box .m-val {
-      font-size: 1.45rem;
+      font-size: 1.42rem;
       font-weight: 800;
       color: var(--ink);
       margin: 3px 0;
@@ -280,6 +280,10 @@
     }
     tr:nth-child(even) td { background: #FCFAF6; }
     tr.highlight td { background: var(--teal-soft) !important; font-weight: 700; color: var(--teal); }
+    tr.selected-scen td { background: var(--gold-soft) !important; font-weight: 700; }
+    tr.loss-row td { background: var(--danger-soft) !important; color: var(--danger); font-weight: 700; }
+    tbody tr.clickable { cursor: pointer; }
+    tbody tr.clickable:hover td { filter: brightness(0.97); }
     .num { text-align: right; font-variant-numeric: tabular-nums; }
 
     /* CONTROLS & SLIDERS */
@@ -331,6 +335,35 @@
       margin-top: 10px;
     }
     .btn-reset:hover { background: var(--accent); color: #fff; }
+
+    /* FTA TOGGLE SWITCH */
+    .fta-toggle-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--gold-soft);
+      border: 1px solid #E8D2A6;
+      border-left: 4px solid var(--gold);
+      border-radius: 9px;
+      padding: 11px 14px;
+      margin-bottom: 14px;
+    }
+    .fta-toggle-box label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .fta-toggle-box input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--teal);
+      cursor: pointer;
+    }
 
     /* PROGRESS / SCORE BARS */
     .bar-wrap {
@@ -451,7 +484,7 @@
       <div>
         <div class="hero-kicker">Trade Analytics · Interactive Export Business Model</div>
         <h1>Women's Woven Cotton Blouses &amp; Kurtis (HS 620630)</h1>
-        <p class="hero-sub">Evidence-based India → France export plan built on ITC Trade Map (2025) &amp; ITC Market Access Map (2026)</p>
+        <p class="hero-sub">Evidence-based India → France export plan built on ITC Trade Map (2025), ITC MacMap (2026) &amp; EU 2026 Tariff Regime</p>
       </div>
       <div class="student-badge">
         <strong>Arvind P</strong>
@@ -474,9 +507,9 @@
       <div class="sum-kpi"><div class="sum-label">Chosen Market</div><div class="sum-val" id="sum-market">France</div></div>
       <div class="sum-kpi"><div class="sum-label">Y1 Volume</div><div class="sum-val" id="sum-vol">33,000 units</div></div>
       <div class="sum-kpi"><div class="sum-label">Y1 Revenue</div><div class="sum-val" id="sum-rev">$297,000</div></div>
-      <div class="sum-kpi" id="kpi-profit-box"><div class="sum-label">Y1 Net Profit</div><div class="sum-val good" id="sum-profit">$47,400</div></div>
-      <div class="sum-kpi warn"><div class="sum-label">Break-Even</div><div class="sum-val" id="sum-be">16,072 units</div></div>
-      <div class="sum-kpi" id="kpi-worst-box"><div class="sum-label">Worst-Case Profit</div><div class="sum-val good" id="sum-worst">$9,278</div></div>
+      <div class="sum-kpi" id="kpi-profit-box"><div class="sum-label" id="sum-profit-lbl">Y1 Net Profit (Base)</div><div class="sum-val good" id="sum-profit">$47,400</div></div>
+      <div class="sum-kpi warn"><div class="sum-label">Break-Even (Vol · Price)</div><div class="sum-val" id="sum-be">16,072 u · $7.56</div></div>
+      <div class="sum-kpi bad" id="kpi-worst-box"><div class="sum-label">Worst-Case Profit</div><div class="sum-val bad" id="sum-worst">-$32,988</div></div>
     </div>
   </div>
 
@@ -512,14 +545,14 @@
           <div class="m-sub">World exports (+6% 5Y CAGR); World imports $5.17B (+7% 5Y CAGR)</div>
         </div>
         <div class="metric-box gold">
-          <div class="m-label">Sourcing &amp; Unit Spec</div>
-          <div class="m-val">~200g / unit</div>
-          <div class="m-sub">100% woven cotton (1.8m/piece) · Tiruppur, Jaipur &amp; Noida apparel clusters</div>
+          <div class="m-label">Sourcing &amp; Weight Spec</div>
+          <div class="m-val">200g / unit</div>
+          <div class="m-sub">Assumption: 200g/garment (250g sensitivity tested) · Jaipur &amp; Delhi NCR</div>
         </div>
       </div>
 
       <div class="callout">
-        <strong>Product Positioning:</strong> Rather than competing head-on with commodity basic cotton shirts from Bangladesh, this venture focuses on <strong>value-added woven cotton blouses &amp; kurtis</strong> (hand-block prints, light embroidery, breathable organic/BCI cotton) priced in the $9.00 FOB mid-to-upper boutique tier.
+        <strong>Product Positioning:</strong> Rather than competing head-on with commodity basic cotton shirts from Bangladesh and Viet Nam (both enjoy 0% EU duty vs. India's 12% MFN), this venture focuses on <strong>value-added woven cotton blouses &amp; kurtis</strong> (hand-block prints, embroidery, breathable cotton) from Jaipur / Delhi NCR priced at $9.00 FOB.
       </div>
     </section>
 
@@ -531,7 +564,7 @@
         <div>
           <span class="step-tag">Step 2 · India's Edge</span>
           <h2>Does India Have a Genuine Competitive Advantage?</h2>
-          <p>India ranks #2 globally with an RCA of 7.73 and a 22% unit-value cost edge over the world average.</p>
+          <p>India ranks #2 globally with an RCA of 7.73 and a cost-competitive unit value below the reporting world average.</p>
         </div>
         <span class="source-pill">ITC Trade Map 2025 · World &amp; Bilateral Exports</span>
       </div>
@@ -553,9 +586,9 @@
           <div class="m-sub">($657.4M/$446.6B) ÷ ($4.85B/$25.47T) &gt; 1</div>
         </div>
         <div class="metric-box gold">
-          <div class="m-label">India vs. World UV</div>
+          <div class="m-label">Cost-Competitive UV</div>
           <div class="m-val">$7.05 / unit</div>
-          <div class="m-sub">~$35.3k/t vs. $45.3k/t world avg (-22% edge)</div>
+          <div class="m-sub">~$35.3k/t (200g assump.) | $28.2k/t (250g) vs. $45.3k/t world avg</div>
         </div>
       </div>
 
@@ -564,46 +597,46 @@
           <div class="chart-title">Top 4 Global Exporters of HS 620630 (2025, USD Millions)</div>
           <div id="exporters-bars"></div>
           <p style="font-size:0.78rem; color:var(--muted); margin-top:10px;">
-            Note: While India's global average is $7.05/unit, Indian exporters already realize <strong>$9.02/unit</strong> in France (~$45.1k/ton), proving buyers pay a premium for Indian woven cotton design.
+            <strong>Cost Position &amp; 200g/250g Sensitivity:</strong> Globally, India's $35.3k/t (@ 200g/unit; $28.2k/t @ 250g) sits below the $45.3k/t world average, reflecting a <strong>cost/price-competitiveness position</strong> rather than a premium edge. In France specifically, India realizes <strong>$9.02/unit</strong> (~$45.1k/t @ 200g; ~$36.1k/t @ 250g). Moving up-market into hand-printed/embroidered kurtis ($9+ FOB) aligns with Plan B on Step 6.
           </p>
         </div>
         <div>
           <table>
             <thead>
               <tr>
-                <th>Top 3 Rivals</th>
+                <th>Top 3 Rivals (by ESI)</th>
                 <th class="num">2025 Exports</th>
                 <th class="num">5Y Gr.</th>
-                <th class="num">ESI vs. India</th>
+                <th class="num">Export Similarity (ESI)</th>
                 <th>Competitive Read</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>China (#1)</strong></td>
-                <td class="num">$766.7M</td>
-                <td class="num">0%</td>
-                <td class="num"><strong>55.35%</strong></td>
-                <td>Stagnant growth; pays 12% MFN duty in EU</td>
-              </tr>
-              <tr>
                 <td><strong>Bangladesh (#3)</strong></td>
                 <td class="num">$439.1M</td>
                 <td class="num">+10%</td>
-                <td class="num"><strong>63.61%</strong></td>
-                <td>Highest destination overlap; 0% EU LDC duty</td>
+                <td class="num"><strong>62.9%</strong></td>
+                <td>Highest overlap; 0% EU EBA (12-pt duty edge)</td>
               </tr>
               <tr>
-                <td><strong>Italy (#4)</strong></td>
-                <td class="num">$359.0M</td>
-                <td class="num">+13%</td>
-                <td class="num"><strong>52.15%</strong></td>
-                <td>Luxury tier ($182.6k/t); non-competing price band</td>
+                <td><strong>Viet Nam (#10)</strong></td>
+                <td class="num">$180.3M</td>
+                <td class="num">+4%</td>
+                <td class="num"><strong>56.6%</strong></td>
+                <td>0% EU–Viet Nam FTA (12-pt duty edge); heavy US/JP/EU overlap</td>
+              </tr>
+              <tr>
+                <td><strong>China (#1)</strong></td>
+                <td class="num">$766.7M</td>
+                <td class="num">0%</td>
+                <td class="num"><strong>54.6%</strong></td>
+                <td>Flat growth (-15% YoY); pays 12% MFN duty in EU</td>
               </tr>
             </tbody>
           </table>
           <div class="callout accent">
-            <strong>Export Similarity (Finger-Kreinin ESI):</strong> Bangladesh (63.6%) is India's sharpest head-to-head rival in EU/US markets, making design differentiation and EU GSP (REX) compliance essential.
+            <strong>Rival Selection Method:</strong> Top 3 external rivals selected by <strong>Finger-Kreinin Export Similarity Index</strong> ESI = ∑min(share<sub>India</sub>, share<sub>rival</sub>) across Top 10 global exporters in 2025 Trade Map data (excluding target market France, 55.0%; Italy is 52.1%).
           </div>
         </div>
       </div>
@@ -615,9 +648,9 @@
     <section id="market" class="step-card">
       <div class="step-header">
         <div>
-          <span class="step-tag">Step 3 · Market Choice</span>
-          <h2>Which Market First, and Is the Choice Robust?</h2>
-          <p>Adjust the four scorecard weights below or test preset weighting schemes to watch the 5-market ranking recalculate live.</p>
+          <span class="step-tag">Step 3 · Market Choice &amp; Robustness Check</span>
+          <h2>France Ranks #1 in All 3 Tested Weight Sets; Size-Heavy Weighting Favours USA</h2>
+          <p>Adjust the four scorecard weights or test presets below. Higher India share is scored better as <strong>proven market access</strong>.</p>
         </div>
         <span class="source-pill">Min-Max 0–100 Normalization · 2025 Data</span>
       </div>
@@ -654,13 +687,13 @@
           </div>
           <div class="control-group">
             <div class="control-top">
-              <label for="w-share">India's Proven Market Share (%)</label>
+              <label for="w-share">India Share — Proven Access (%)</label>
               <span class="c-val" id="w-share-lbl">20%</span>
             </div>
             <input type="range" id="w-share" min="0" max="100" value="20" oninput="clearPresets(); recalc();" />
           </div>
           <p style="font-size:0.78rem; color:var(--muted); margin-top:10px;">
-            Sliders automatically normalize to 100%. Every metric is Min-Max scaled (0–100) across the 5 shortlisted importers.
+            <strong>Size-Heavy Check &amp; Why France Still Wins:</strong> Only a 60% Size-Heavy weighting puts USA first (78.6 vs. France 45.5), but USA is shrinking (-1% 5Y), has lower UV ($33.0k/t), and faces 22%–36.7% US tariffs on Indian apparel. Also note: in Base Case, <strong>Germany (48.5) and USA (48.6) are statistically tied (&lt;0.5 pt)</strong>.
           </p>
         </div>
 
@@ -673,14 +706,17 @@
                 <th class="num">Imports</th>
                 <th class="num">5Y Gr.</th>
                 <th class="num">UV ($/t)</th>
-                <th class="num">IN Share</th>
+                <th class="num">IN Share*</th>
                 <th style="width:160px;">Weighted Score</th>
               </tr>
             </thead>
             <tbody id="scorecard-body"></tbody>
           </table>
+          <p style="font-size:0.75rem; color:var(--muted); margin-top:6px;">
+            *Reporting-side note: India Share (France 28.2%) is the importer-reported CIF partner share in Trade Map; India-reported FOB exports to France are $57.4M (14.8% of France's $387.6M imports). Germany (48.5) and USA (48.6) are statistically tied (&lt;0.5 pt) in the Base Case.
+          </p>
           <div class="callout" id="market-verdict">
-            <strong>Chosen Market: France (#1)</strong> — Wins across Base (65.8), Growth &amp; Margin (76.1), and Equal (65.7) weights due to +14% 5Y growth, top import UV ($49,671/t), and 28.2% Indian share.
+            <strong>Chosen Market: France (#1)</strong> — Ranks #1 across Base (65.8), Growth &amp; Margin (76.1), and Equal (65.7) weights; only Size-Heavy (60/10/10/20) favours USA (78.6 vs 45.5), which we reject due to -1% 5Y decline, low UV ($33.0k/t), and 22%–36.7% tariffs.
           </div>
         </div>
       </div>
@@ -694,7 +730,7 @@
         <div>
           <span class="step-tag">Step 4 · How Much</span>
           <h2>Year 1 Volume: Bottom-Up Capacity vs. Top-Down Market Reality</h2>
-          <p>Change weekly output, supply weeks, or FOB price to verify our plan stays a realistic slice of the target market.</p>
+          <p>Change weekly output, supply weeks, or FOB price to verify our plan against a realistic Year 1 SME entry range (0.05%–0.20% share).</p>
         </div>
         <span class="source-pill">Bottom-Up ↔ Top-Down Cross-Check</span>
       </div>
@@ -707,7 +743,7 @@
               <span class="c-val" id="in-upw-lbl">750 units</span>
             </div>
             <input type="range" id="in-upw" min="200" max="2000" step="50" value="750" oninput="recalc()" />
-            <div style="font-size:0.76rem; color:var(--muted);">Base: 1 dedicated stitching line (150 units/day × 5 days)</div>
+            <div style="font-size:0.76rem; color:var(--muted);">Assumption: 1 Jaipur / Delhi NCR stitching line (150 units/day × 5 days)</div>
           </div>
           <div class="control-group">
             <div class="control-top">
@@ -715,7 +751,7 @@
               <span class="c-val" id="in-wks-lbl">44 weeks</span>
             </div>
             <input type="range" id="in-wks" min="20" max="52" step="1" value="44" oninput="recalc()" />
-            <div style="font-size:0.76rem; color:var(--muted);">Aligned to EU Spring/Summer &amp; Autumn/Winter collection drops</div>
+            <div style="font-size:0.76rem; color:var(--muted);">Assumption: 44 active weeks aligned to EU Spring/Summer &amp; Autumn/Winter drops</div>
           </div>
           <div class="control-group">
             <div class="control-top">
@@ -723,7 +759,7 @@
               <span class="c-val" id="in-price-lbl">$9.00</span>
             </div>
             <input type="range" id="in-price" min="6.50" max="14.00" step="0.10" value="9.00" oninput="recalc()" />
-            <div style="font-size:0.76rem; color:var(--muted);">Anchored to India's 2025 Trade Map realized UV in France ($9.02/unit)</div>
+            <div style="font-size:0.76rem; color:var(--muted);">Source: Anchored to India's 2025 Trade Map realized UV in France ($9.02/unit)</div>
           </div>
           <button class="btn btn-reset" onclick="resetFinancials()">Reset Volume &amp; Financial Inputs to Base Plan</button>
         </div>
@@ -733,7 +769,7 @@
             <div class="metric-box navy">
               <div class="m-label">Bottom-Up Annual Volume</div>
               <div class="m-val" id="vol-annual">33,000 units</div>
-              <div class="m-sub" id="vol-formula">750 units/wk × 44 weeks (~6.6 metric tons)</div>
+              <div class="m-sub" id="vol-formula">750 units/wk × 44 weeks (~6.6t @ 200g)</div>
             </div>
             <div class="metric-box teal">
               <div class="m-label">Year 1 FOB Revenue</div>
@@ -743,16 +779,16 @@
           </div>
 
           <div class="chart-box">
-            <div class="chart-title">Top-Down Market Capture Sanity Check</div>
-            <div style="font-size:1.15rem; font-weight:800; color:var(--teal);" id="td-share-big">0.077% of France's $387.64M imports</div>
+            <div class="chart-title">Top-Down Market Capture Sanity Check (0.05% – 0.20% SME Entry Benchmark)</div>
+            <div style="font-size:1.12rem; font-weight:800; color:var(--teal);" id="td-share-big">0.077% of France's $387.64M imports</div>
             <div class="bar-wrap" style="margin:8px 0;">
               <div class="bar-track" style="height:12px;">
-                <div class="bar-fill" id="td-bar" style="width:15%;"></div>
+                <div class="bar-fill" id="td-bar" style="width:38%;"></div>
               </div>
-              <span style="font-size:0.78rem; font-weight:700; color:var(--muted);" id="td-status">Conservative &amp; Realistic</span>
+              <span style="font-size:0.78rem; font-weight:700; color:var(--muted);" id="td-status">Inside 0.05%–0.20% SME Entry Range</span>
             </div>
             <p style="font-size:0.82rem; color:var(--muted);" id="td-detail">
-              Target market imports: $387.64M/yr. India already exports $57.36M (6.36M units) of HS 620630 to France — our Year 1 plan equals just 0.52% of India's existing France flow.
+              Independent benchmark: a new single-line SME exporter plausibly wins 0.05%–0.20% of a $387.64M market ($194K–$775K, ~21.5K–86K u @ $9), above micro-trial orders (&lt;0.05%) and below established mid-tier vendors (&gt;0.5%). Our 33,000 u / $297K (0.077%) sits comfortably inside.
             </p>
           </div>
         </div>
@@ -765,11 +801,19 @@
     <section id="money" class="step-card">
       <div class="step-header">
         <div>
-          <span class="step-tag">Step 5 · Money &amp; Risk</span>
-          <h2>Unit Economics, Break-Even &amp; Pessimistic Stress Tests</h2>
-          <p>Test variable cost inflation, fixed overhead changes, and two adverse scenarios to verify downside resilience.</p>
+          <span class="step-tag">Step 5 · Money &amp; Risk (Stress Test)</span>
+          <h2>Unit Economics, Break-Even &amp; Selectable 5-Scenario Stress Test</h2>
+          <p>Click any scenario below to preview it in the summary bar, or adjust cost &amp; fixed-overhead sliders to recalculate all 5 scenarios live.</p>
         </div>
-        <span class="source-pill">AEPC / Cluster Cost Benchmarks</span>
+        <span class="source-pill">Jaipur / Delhi NCR Cluster Estimates &amp; Budget Assumptions</span>
+      </div>
+
+      <div class="preset-row" id="scenario-btns">
+        <button class="btn active" onclick="selectScenario('base', this)">1. Base Case ($47,400)</button>
+        <button class="btn" onclick="selectScenario('duty', this)">2. Duty Offset (-5% P)</button>
+        <button class="btn" onclick="selectScenario('cost', this)">3. Cost &amp; Freight Shock (+15% C, -20% V)</button>
+        <button class="btn" onclick="selectScenario('bgd', this)">4. Rival Undercut (-15% P, -30% V)</button>
+        <button class="btn" onclick="selectScenario('combo', this)">5. Combined Downside (-15% P, +15% C, -30% V)</button>
       </div>
 
       <div class="grid-1-2" style="margin-bottom:20px;">
@@ -780,7 +824,7 @@
               <span class="c-val" id="in-cost-lbl">$6.20</span>
             </div>
             <input type="range" id="in-cost" min="4.00" max="10.00" step="0.10" value="6.20" oninput="recalc()" />
-            <div style="font-size:0.76rem; color:var(--muted);">Base: Fabric $3.42 · CMT/embroidery $1.85 · French labels/pack $0.53 · Haulage/CHA $0.40</div>
+            <div style="font-size:0.76rem; color:var(--muted);">Cluster estimate (assumption): Fabric $3.42 · CMT/embroidery $1.85 · French labels/pack $0.53 · Haulage/CHA $0.40</div>
           </div>
           <div class="control-group">
             <div class="control-top">
@@ -788,19 +832,19 @@
               <span class="c-val" id="in-fixed-lbl">$45,000</span>
             </div>
             <input type="range" id="in-fixed" min="15000" max="100000" step="2500" value="45000" oninput="recalc()" />
-            <div style="font-size:0.76rem; color:var(--muted);">Base: REACH/OEKO-TEX labs $6.5K · Paris fair/samples $14K · IEC/AEPC/QA $18.5K · WC/FX $6K</div>
+            <div style="font-size:0.76rem; color:var(--muted);">Budget assumption: REACH/OEKO-TEX labs $6.5K · Paris fair/samples $14K · IEC/AEPC/QA $18.5K · WC/FX $6K</div>
           </div>
 
           <div class="grid-2" style="margin-top:14px; gap:10px;">
             <div class="metric-box teal" style="padding:10px 12px;">
               <div class="m-label">Contribution Margin</div>
-              <div class="m-val" style="font-size:1.2rem;" id="cm-val">$2.80 / u</div>
+              <div class="m-val" style="font-size:1.18rem;" id="cm-val">$2.80 / u</div>
               <div class="m-sub" id="cm-pct">31.1% of FOB</div>
             </div>
             <div class="metric-box gold" style="padding:10px 12px;">
-              <div class="m-label">Break-Even Load</div>
-              <div class="m-val" style="font-size:1.2rem;" id="be-pct">48.7%</div>
-              <div class="m-sub" id="be-rev">$144,648 rev</div>
+              <div class="m-label">Break-Even Price</div>
+              <div class="m-val" style="font-size:1.18rem;" id="be-price-val">$7.56 / u</div>
+              <div class="m-sub" id="be-price-sub">Absorbs 16.0% price cut</div>
             </div>
           </div>
         </div>
@@ -814,8 +858,8 @@
       <table>
         <thead>
           <tr>
-            <th>Year 1 Scenario</th>
-            <th>Stress Assumptions</th>
+            <th>Stress Test Scenario (Click to Select)</th>
+            <th>Assumptions</th>
             <th class="num">Volume</th>
             <th class="num">Revenue</th>
             <th class="num">Net Profit</th>
@@ -834,56 +878,65 @@
       <div class="step-header">
         <div>
           <span class="step-tag">Step 6 · Access &amp; Plan</span>
-          <h2>Can We Get In? Tariffs, NTMs, Trade Remedies, Logistics &amp; Plan B</h2>
-          <p>France is open with 0 trade remedies, a 2.4% EU GSP tariff advantage over China, and 6 manageable TBT requirements.</p>
+          <h2>France Is Open but Not Cheap: 12% Duty Today, 0% Expected Under EU-India FTA</h2>
+          <p>Conservative 12% MFN modeled in Year 1; 0 trade remedies; 6 Chapter B (TBT) measures, 0 SPS, and 0 licensing/quantity-control measures.</p>
         </div>
-        <span class="source-pill">ITC Market Access Map 2026 · EU MarketAccess</span>
+        <span class="source-pill">ITC MacMap 2026 · EU Reg. 2025/1909 · EU-India FTA</span>
       </div>
 
       <div class="grid-2" style="margin-bottom:20px;">
         <div>
-          <h3 style="font-size:0.96rem; margin-bottom:8px; color:var(--ink);">Customs Tariffs: India vs. 2 Rivals (France, HS 620630)</h3>
+          <div class="fta-toggle-box">
+            <label for="fta-toggle">
+              <input type="checkbox" id="fta-toggle" onchange="recalc()" />
+              <span>Simulate 0% Duty under EU-India FTA <span style="font-weight:400; color:var(--muted);">(expected mid-2027, subject to ratification)</span></span>
+            </label>
+            <span class="pill warn" id="fta-pill">Year 1: 12.0% MFN</span>
+          </div>
+
+          <h3 style="font-size:0.96rem; margin-bottom:8px; color:var(--ink);">Customs Tariffs: India vs. Top 2 ESI Rivals (France, HS 620630)</h3>
           <table>
             <thead>
               <tr>
                 <th>Exporter → France</th>
                 <th class="num">MFN</th>
-                <th>Preferential</th>
-                <th class="num">Applied Duty</th>
+                <th>Preferential Regime</th>
+                <th class="num">Effective Duty</th>
                 <th class="num">Landed Cost*</th>
               </tr>
             </thead>
             <tbody id="tariff-body"></tbody>
           </table>
           <p style="font-size:0.76rem; color:var(--muted); margin-top:6px;">
-            *Illustrative duty-paid landed price at current FOB slider (<span id="landed-fob">$9.00</span>) + $0.65 ocean freight/insurance.
+            *Illustrative duty-paid landed price at current FOB slider (<span id="landed-fob">$9.00</span>) + $0.65 ocean freight/insurance. Note: MacMap 2026 displays 9.60% GSP on 6206300010, whereas Commission Implementing Reg. (EU) 2025/1909 (2026–2028) suspends Indian textile/apparel GSP preferences; we conservatively model 12.0% MFN in Year 1.
           </p>
           <div class="callout" style="margin-top:12px;">
-            <strong>Trade Remedies (MacMap 2026): NONE.</strong> Zero active anti-dumping, countervailing, or safeguard measures apply to Indian HS 620630 entering France.
+            <strong>Trade Remedies (MacMap 2026): NONE.</strong> Zero active anti-dumping, countervailing, or safeguard duties.<br/>
+            <strong>FTA Upside:</strong> Year 1 models 12% MFN; Year 2+ is expected to drop to <strong>0%</strong> upon entry into force of the EU-India FTA (concluded 27 Jan 2026; targeted mid-2027, subject to ratification).
           </div>
         </div>
 
         <div>
-          <h3 style="font-size:0.96rem; margin-bottom:8px; color:var(--ink);">Non-Tariff Measures: 6 Total (All Chapter B / TBT · 0 SPS)</h3>
+          <h3 style="font-size:0.96rem; margin-bottom:8px; color:var(--ink);">Non-Tariff Measures: 6 Total (6 Chapter B / TBT · 0 SPS · 0 Licensing)</h3>
           <div style="display:grid; gap:9px;">
             <div class="ntm-card top3">
-              <div class="ntm-code">Top 1 · B22 Restricted Substances (TBT)</div>
-              <div class="ntm-title">EU REACH Chemical &amp; Azo-Dye Compliance</div>
-              <div class="ntm-desc">Strict caps on banned azo colorants, formaldehyde, and nickel; requires pre-shipment accredited lab test certificate.</div>
+              <div class="ntm-code">Top 1 · B220 — Restricted use of certain substances (TBT)</div>
+              <div class="ntm-title">EU REACH Chemical, Formaldehyde &amp; PFHxA Limits</div>
+              <div class="ntm-desc">Reg. (EC) 1907/2006 Annex XVII caps banned azo dyes, formaldehyde (&le;0.080 mg/m³), nickel &amp; PFHxA; requires pre-shipment accredited lab report.</div>
             </div>
             <div class="ntm-card top3">
-              <div class="ntm-code">Top 2 · B31 Labelling Requirements (TBT)</div>
+              <div class="ntm-code">Top 2 · B310 — Labelling requirements (TBT)</div>
               <div class="ntm-title">EU Regulation 1007/2011 French Textile Labelling</div>
-              <div class="ntm-desc">Permanent sewn-in labels stating fiber composition (100% Coton), country of origin, and care symbols in French.</div>
+              <div class="ntm-desc">Durable sewn-in labels stating fibre composition ("100% Coton"), country of origin, and care symbols in French.</div>
             </div>
             <div class="ntm-card top3">
-              <div class="ntm-code">Top 3 · B82 / B83 Testing &amp; Certification (TBT)</div>
-              <div class="ntm-title">GPSR Product Safety &amp; EU REX Origin Registration</div>
-              <div class="ntm-desc">Mandatory conformity testing plus Registered Exporter (REX) self-certification to unlock the 9.60% GSP tariff.</div>
+              <div class="ntm-code">Top 3 · B820 — Testing requirement (TBT)</div>
+              <div class="ntm-title">Market Surveillance Quantitative Fibre Analysis</div>
+              <div class="ntm-desc">Reg. (EU) 2019/1020 authorities verify declared fibre content per Reg. 1007/2011 Annex VIII; non-compliant lots face withdrawal.</div>
             </div>
           </div>
           <p style="font-size:0.78rem; color:var(--muted); margin-top:8px;">
-            Remaining 3 EU TBT measures in MacMap: <strong>B7</strong> (Product quality/safety), <strong>B84</strong> (Customs inspection), and companion conformity rules — all covered by the $6,500 annual testing budget.
+            <strong>Remaining 3 EU TBT measures in MacMap 2026:</strong> <strong>B700</strong> (Product quality/safety standards), <strong>B830</strong> (Certification / CE marking where applicable), and <strong>B840</strong> (Inspection / conformity assessment). <strong>0 SPS (Chapter A)</strong> and <strong>0 licensing/quantity-control (Chapter E)</strong> measures apply.
           </p>
         </div>
       </div>
@@ -892,18 +945,18 @@
       <div class="route-flow">
         <div class="route-node">
           <div class="route-step">Stage 1 · Production</div>
-          <h4>Tiruppur / Jaipur</h4>
-          <p>Woven cotton sourcing, block-print/embroidery, French care labels &amp; REACH batch QA.</p>
+          <h4>Jaipur / Delhi NCR</h4>
+          <p>Woven cotton sourcing, hand-block print/embroidery, French care labels &amp; REACH batch QA.</p>
         </div>
         <div class="route-node">
           <div class="route-step">Stage 2 · Export Gate</div>
-          <h4>Nhava Sheva / Chennai</h4>
-          <p>CHA clearance, AEPC RCMC &amp; EU REX invoice declaration for 9.60% GSP duty.</p>
+          <h4>Nhava Sheva (JNPT)</h4>
+          <p>CHA clearance, IEC &amp; AEPC RCMC documentation, OEKO-TEX/REACH batch certificates.</p>
         </div>
         <div class="route-node">
           <div class="route-step">Stage 3 · Sea Transit</div>
           <h4>Port of Le Havre</h4>
-          <p>28–34 days LCL/FCL ocean freight (Chennai/Delhi → Paris CDG 4–5 day air backup).</p>
+          <p>28–34 days LCL/FCL ocean freight (Delhi DEL → Paris CDG 4–5 day air backup).</p>
         </div>
         <div class="route-node">
           <div class="route-step">Stage 4 · Buyer DC</div>
@@ -914,10 +967,10 @@
 
       <div class="grid-2" style="margin-top:18px;">
         <div class="callout accent" style="margin-top:0;">
-          <strong>Key Risks:</strong> (1) Bangladesh's 0% LDC duty undercuts basic commodity shirts by 9.6% on tariff; (2) Red Sea routing can extend ocean transit by 10–14 days; (3) INR/EUR FX swings.
+          <strong>Key Risks:</strong> (1) Both top ESI rivals (Bangladesh EBA &amp; Viet Nam EVFTA) pay <strong>0% duty</strong> vs. India's 12% MFN today; (2) Red Sea routing can extend transit 10–14 days; (3) INR/EUR FX swings.
         </div>
         <div class="callout" style="margin-top:0;">
-          <strong>Alternative Plan (Plan B):</strong> Focus strictly on design-led hand-printed/embroidered kurtis ($9+ FOB), ship 3 weeks early with a 10% air-freight buffer, and pivot excess capacity to <strong>Germany (#2, $471.7M)</strong> under identical EU rules.
+          <strong>Alternative Plan (Plan B):</strong> Offset the 12-pt Bangladesh/Viet Nam duty gap by moving up-market from commodity basics to <strong>premium hand-printed/embroidered kurtis ($9+ FOB)</strong> until EU-India FTA hits 0%, ship 3 weeks early, and keep <strong>Germany (#2, $471.7M)</strong> as a zero-friction EU fallback.
         </div>
       </div>
     </section>
@@ -926,7 +979,7 @@
 
   <footer>
     <div><strong>Arvind P (DM271018)</strong> · Trade Analytics Individual Assignment · HS 620630 Women's Woven Cotton Blouses &amp; Kurtis</div>
-    <div>Data Sources: ITC Trade Map (2025) &amp; ITC Market Access Map (2026) · All calculations run live in browser</div>
+    <div>Data: ITC Trade Map (2025), ITC MacMap (2026), EU Reg. (EU) 2025/1909 &amp; EU-India FTA (concluded 27 Jan 2026; expected mid-2027, subject to ratification)</div>
   </footer>
 
   <script>
@@ -945,7 +998,8 @@
       { name: "Italy (#4)",      val: 358.98, color: "#94A3B8" }
     ];
 
-    // Render static Top 4 Exporters bar chart
+    let activeScenario = "base";
+
     document.getElementById("exporters-bars").innerHTML = topExporters.map(e => `
       <div style="margin-bottom:10px;">
         <div style="display:flex; justify-content:space-between; font-size:0.83rem; font-weight:700; margin-bottom:3px;">
@@ -961,7 +1015,7 @@
     function fmtUSD(n) { return (n < 0 ? "-$" : "$") + Math.abs(Math.round(n)).toLocaleString(); }
 
     function clearPresets() {
-      document.querySelectorAll(".preset-row .btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll("#market .preset-row .btn").forEach(b => b.classList.remove("active"));
     }
 
     function setWeights(s, g, u, h, btn) {
@@ -974,13 +1028,26 @@
       recalc();
     }
 
+    function selectScenario(key, btn) {
+      activeScenario = key;
+      const btns = document.querySelectorAll("#scenario-btns .btn");
+      btns.forEach(b => b.classList.remove("active"));
+      if (btn) {
+        btn.classList.add("active");
+      } else {
+        const idxMap = { base: 0, duty: 1, cost: 2, bgd: 3, combo: 4 };
+        if (btns[idxMap[key]]) btns[idxMap[key]].classList.add("active");
+      }
+      recalc();
+    }
+
     function resetFinancials() {
       document.getElementById("in-upw").value = 750;
       document.getElementById("in-wks").value = 44;
       document.getElementById("in-price").value = 9.00;
       document.getElementById("in-cost").value = 6.20;
       document.getElementById("in-fixed").value = 45000;
-      recalc();
+      selectScenario("base");
     }
 
     function renderBreakEvenSVG(vol, price, cost, fixed, beUnits) {
@@ -1023,17 +1090,13 @@
         <text x="${xPos(maxUnits/2)}" y="${H - 10}" text-anchor="middle" font-size="10" fill="#526071">${Math.round(maxUnits/2000)}k units</text>
         <text x="${W - padR}" y="${H - 10}" text-anchor="end" font-size="10" fill="#526071">${Math.round(maxUnits/1000)}k units</text>
 
-        <!-- Revenue Line -->
         <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${revEndY}" stroke="#1E6F63" stroke-width="2.6"/>
-        <!-- Total Cost Line -->
         <line x1="${padL}" y1="${costStartY}" x2="${W - padR}" y2="${costEndY}" stroke="#C85A32" stroke-width="2.6"/>
-        <!-- Current Volume Vertical -->
         <line x1="${curX}" y1="${padT}" x2="${curX}" y2="${padT + plotH}" stroke="#1B2A4A" stroke-dasharray="3,3" stroke-width="1.3"/>
         <circle cx="${curX}" cy="${curRevY}" r="4.5" fill="#1E6F63"/>
         <circle cx="${curX}" cy="${curCostY}" r="4.5" fill="#C85A32"/>
         ${beMarker}
 
-        <!-- Legend -->
         <rect x="${padL + 10}" y="${padT}" width="10" height="3" fill="#1E6F63"/>
         <text x="${padL + 25}" y="${padT + 4}" font-size="10" font-weight="700" fill="#1E6F63">Revenue</text>
         <rect x="${padL + 84}" y="${padT}" width="10" height="3" fill="#C85A32"/>
@@ -1095,8 +1158,14 @@
         </tr>
       `).join("");
 
+      const franceRow = scored.find(m => m.name === "France");
+      const usaRow = scored.find(m => m.name === "United States");
+      const verdictExtra = winner.name === "United States"
+        ? `Size-heavy weighting puts USA first (${usaRow.score.toFixed(1)} vs. France ${franceRow.score.toFixed(1)}), but France remains our chosen market: USA is shrinking (-1% 5Y), has lower UV ($33.0k/t), and faces 22%–36.7% tariffs.`
+        : `Ranks #1 across Base (65.8), Growth/UV (76.1) & Equal (65.7) weight sets; only Size-Heavy (60/10/10/20) favours USA (78.6 vs. 45.5), which is shrinking (-1% 5Y) with 22%–36.7% tariffs.`;
+
       document.getElementById("market-verdict").innerHTML =
-        `<strong>Chosen Market: ${winner.name} (#1, Score ${winner.score.toFixed(1)})</strong> — Imports: $${winner.imports.toFixed(1)}M | 5Y Growth: ${winner.growth > 0 ? '+' : ''}${winner.growth}% | Unit Value: $${winner.uv.toLocaleString()}/ton | India Share: ${winner.share.toFixed(1)}%.`;
+        `<strong>Top Score: ${winner.name} (#1, ${winner.score.toFixed(1)})</strong> — Imports: $${winner.imports.toFixed(1)}M | 5Y Growth: ${winner.growth > 0 ? '+' : ''}${winner.growth}% | UV: $${winner.uv.toLocaleString()}/t. ${verdictExtra}`;
 
       // 2. Volume & Financials
       const upw   = +document.getElementById("in-upw").value;
@@ -1114,80 +1183,130 @@
       const vol = upw * wks;
       const rev = vol * price;
       const cm = price - cost;
-      const profit = (vol * cm) - fixed;
-      const margin = rev > 0 ? (profit / rev) * 100 : 0;
       const beUnits = cm > 0 ? Math.ceil(fixed / cm) : Infinity;
-      const beRev = isFinite(beUnits) ? beUnits * price : Infinity;
+      const bePrice = vol > 0 ? cost + (fixed / vol) : Infinity;
+      const priceBufferPct = price > 0 && isFinite(bePrice) ? ((price - bePrice) / price) * 100 : 0;
 
       document.getElementById("vol-annual").textContent = vol.toLocaleString() + " units";
-      document.getElementById("vol-formula").textContent = `${upw.toLocaleString()} units/wk × ${wks} weeks (~${(vol*0.0002).toFixed(1)} metric tons)`;
+      document.getElementById("vol-formula").textContent = `${upw.toLocaleString()} units/wk × ${wks} weeks (~${(vol*0.0002).toFixed(1)}t @ 200g; ~${(vol*0.00025).toFixed(1)}t @ 250g)`;
       document.getElementById("vol-rev").textContent = fmtUSD(rev);
       document.getElementById("vol-rev-sub").textContent = `At $${price.toFixed(2)} FOB per unit`;
 
-      // Top-down share check
-      const tdShare = (rev / (winner.imports * 1e6)) * 100;
-      const indiaFlowShare = (rev / (winner.indiaExp * 1e6)) * 100;
-      document.getElementById("td-share-big").textContent = `${tdShare.toFixed(3)}% of ${winner.name}'s $${winner.imports.toFixed(2)}M imports`;
-      document.getElementById("td-bar").style.width = Math.min(100, tdShare * 200) + "%";
-      document.getElementById("td-status").textContent = tdShare <= 0.25 ? "Conservative & Realistic" : (tdShare <= 0.6 ? "Ambitious Year 1" : "High Share — Verify Capacity");
+      // Top-down share check (0.05% to 0.20% SME entry range)
+      const targetMkt = franceRow || winner;
+      const tdShare = (rev / (targetMkt.imports * 1e6)) * 100;
+      const loVal = targetMkt.imports * 1e6 * 0.0005;
+      const hiVal = targetMkt.imports * 1e6 * 0.0020;
+      const loUnits = Math.round(loVal / price);
+      const hiUnits = Math.round(hiVal / price);
+      document.getElementById("td-share-big").textContent = `${tdShare.toFixed(3)}% of ${targetMkt.name}'s $${targetMkt.imports.toFixed(2)}M imports`;
+      document.getElementById("td-bar").style.width = Math.min(100, (tdShare / 0.20) * 100) + "%";
+      document.getElementById("td-status").textContent = (tdShare >= 0.05 && tdShare <= 0.20)
+        ? "Inside 0.05%–0.20% SME Entry Range"
+        : (tdShare < 0.05 ? "Below 0.05% (Ultra-Conservative)" : "Above 0.20% (Ambitious Year 1)");
       document.getElementById("td-detail").textContent =
-        `Target market imports: $${winner.imports.toFixed(2)}M/yr. India already exports $${winner.indiaExp.toFixed(2)}M of HS 620630 to ${winner.name} — this Year 1 plan equals ${indiaFlowShare.toFixed(2)}% of India's existing ${winner.name} flow.`;
+        `Independent SME entry benchmark (0.05%–0.20% of ${targetMkt.name}'s $${targetMkt.imports.toFixed(2)}M imports) = ${fmtUSD(loVal)}–${fmtUSD(hiVal)} (~${loUnits.toLocaleString()}–${hiUnits.toLocaleString()} u @ $${price.toFixed(2)}). Our ${vol.toLocaleString()} u / ${fmtUSD(rev)} is ${tdShare.toFixed(3)}%.`;
 
-      // Unit economics & break-even
+      // Unit economics & break-even price
       document.getElementById("cm-val").textContent = (cm < 0 ? "-$" : "$") + Math.abs(cm).toFixed(2) + " / u";
-      document.getElementById("cm-pct").textContent = `${((cm/price)*100).toFixed(1)}% of FOB`;
-      document.getElementById("be-pct").textContent = isFinite(beUnits) ? ((beUnits/vol)*100).toFixed(1) + "%" : "N/A";
-      document.getElementById("be-rev").textContent = isFinite(beRev) ? `${fmtUSD(beRev)} rev` : "Negative CM";
+      document.getElementById("cm-pct").textContent = `${((cm/price)*100).toFixed(1)}% of FOB | BE: ${isFinite(beUnits) ? ((beUnits/vol)*100).toFixed(1)+'%' : 'N/A'}`;
+      document.getElementById("be-price-val").textContent = isFinite(bePrice) ? "$" + bePrice.toFixed(2) + " / u" : "N/A";
+      document.getElementById("be-price-sub").textContent = `Absorbs ${priceBufferPct.toFixed(1)}% price cut at full vol`;
 
       renderBreakEvenSVG(vol, price, cost, fixed, beUnits);
 
-      // 3. Stress Tests
-      const s1Vol = Math.round(vol * 0.90), s1Price = price * 0.90;
-      const s1Rev = s1Vol * s1Price, s1Prof = s1Vol * (s1Price - cost) - fixed;
+      // 3. Five Stress-Test Scenarios
+      const scenarios = [
+        {
+          key: "base",
+          name: "Base Case",
+          short: "Base",
+          desc: `${upw.toLocaleString()}/wk × ${wks} wks @ $${price.toFixed(2)} FOB, $${cost.toFixed(2)} cost`,
+          vol: vol,
+          price: price,
+          cost: cost
+        },
+        {
+          key: "duty",
+          name: "Duty Offset",
+          short: "Duty Offset",
+          desc: `Price -5% ($${(price*0.95).toFixed(2)}) to share 12% EU duty burden`,
+          vol: vol,
+          price: price * 0.95,
+          cost: cost
+        },
+        {
+          key: "cost",
+          name: "Cost & Freight Shock",
+          short: "Cost Shock",
+          desc: `Cost +15% ($${(cost*1.15).toFixed(2)}) & Volume -20%`,
+          vol: Math.round(vol * 0.80),
+          price: price,
+          cost: cost * 1.15
+        },
+        {
+          key: "bgd",
+          name: "Rival Undercut",
+          short: "Rival Undercut",
+          desc: `Price -15% ($${(price*0.85).toFixed(2)}) & Volume -30%`,
+          vol: Math.round(vol * 0.70),
+          price: price * 0.85,
+          cost: cost
+        },
+        {
+          key: "combo",
+          name: "Combined Downside",
+          short: "Combined",
+          desc: `Price -15% ($${(price*0.85).toFixed(2)}), Cost +15% ($${(cost*1.15).toFixed(2)}) & Volume -30%`,
+          vol: Math.round(vol * 0.70),
+          price: price * 0.85,
+          cost: cost * 1.15
+        }
+      ].map(s => {
+        const sRev = s.vol * s.price;
+        const sProf = s.vol * (s.price - s.cost) - fixed;
+        const sMarg = sRev > 0 ? (sProf / sRev) * 100 : 0;
+        return { ...s, rev: sRev, prof: sProf, marg: sMarg };
+      });
 
-      const s2Vol = Math.round(vol * 0.80), s2Cost = cost * 1.12;
-      const s2Rev = s2Vol * price, s2Prof = s2Vol * (price - s2Cost) - fixed;
-
-      const worstProf = Math.min(s1Prof, s2Prof);
+      const worstProf = Math.min(...scenarios.map(s => s.prof));
+      const sel = scenarios.find(s => s.key === activeScenario) || scenarios[0];
       const pill = p => p >= 0 ? `<span class="pill good">Profitable</span>` : `<span class="pill bad">Loss</span>`;
 
-      document.getElementById("stress-body").innerHTML = `
-        <tr class="highlight">
-          <td>Base Case</td>
-          <td>${upw.toLocaleString()}/wk × ${wks} wks @ $${price.toFixed(2)} FOB, $${cost.toFixed(2)} cost</td>
-          <td class="num">${vol.toLocaleString()}</td>
-          <td class="num">${fmtUSD(rev)}</td>
-          <td class="num">${fmtUSD(profit)}</td>
-          <td class="num">${margin.toFixed(1)}%</td>
-          <td>${pill(profit)}</td>
-        </tr>
-        <tr>
-          <td><strong>Stress 1: Tariff / Price Squeeze</strong></td>
-          <td>Bangladesh 0% duty forces -10% FOB ($${s1Price.toFixed(2)}) &amp; -10% volume</td>
-          <td class="num">${s1Vol.toLocaleString()}</td>
-          <td class="num">${fmtUSD(s1Rev)}</td>
-          <td class="num">${fmtUSD(s1Prof)}</td>
-          <td class="num">${((s1Prof/s1Rev)*100).toFixed(1)}%</td>
-          <td>${pill(s1Prof)}</td>
-        </tr>
-        <tr>
-          <td><strong>Stress 2: Cost &amp; Supply Shock</strong></td>
-          <td>Cotton/freight spike (+12% cost = $${s2Cost.toFixed(2)}) &amp; -20% volume</td>
-          <td class="num">${s2Vol.toLocaleString()}</td>
-          <td class="num">${fmtUSD(s2Rev)}</td>
-          <td class="num">${fmtUSD(s2Prof)}</td>
-          <td class="num">${((s2Prof/s2Rev)*100).toFixed(1)}%</td>
-          <td>${pill(s2Prof)}</td>
-        </tr>
-      `;
+      document.getElementById("stress-body").innerHTML = scenarios.map(s => {
+        const isSel = s.key === activeScenario;
+        const rowCls = isSel ? "clickable selected-scen" : (s.prof < 0 ? "clickable loss-row" : (s.key === "base" ? "clickable highlight" : "clickable"));
+        return `
+          <tr class="${rowCls}" onclick="selectScenario('${s.key}')">
+            <td><strong>${isSel ? '▶ ' : ''}${s.name}</strong></td>
+            <td>${s.desc}</td>
+            <td class="num">${s.vol.toLocaleString()}</td>
+            <td class="num">${fmtUSD(s.rev)}</td>
+            <td class="num">${fmtUSD(s.prof)}</td>
+            <td class="num">${s.marg.toFixed(1)}%</td>
+            <td>${pill(s.prof)}</td>
+          </tr>
+        `;
+      }).join("");
 
-      // 4. Dynamic Landed Cost Table in Step 6
+      // 4. Dynamic Tariff & Landed Cost Table in Step 6 (India vs Top 2 ESI Rivals: Bangladesh & Viet Nam)
+      const ftaOn = document.getElementById("fta-toggle").checked;
+      const ftaPill = document.getElementById("fta-pill");
+      ftaPill.textContent = ftaOn ? "Year 2+ FTA: 0.0% Duty" : "Year 1: 12.0% MFN";
+      ftaPill.className = "pill " + (ftaOn ? "good" : "warn");
+
       const freight = 0.65;
       document.getElementById("landed-fob").textContent = "$" + price.toFixed(2);
       const tariffs = [
-        { c: "India (HS 620630)", mfn: "12.0%", pref: "GSP (REX)", rate: 0.096, hl: true },
-        { c: "Bangladesh (Rival)", mfn: "12.0%", pref: "LDC (EBA)", rate: 0.000, hl: false },
-        { c: "China (Rival)",      mfn: "12.0%", pref: "None",      rate: 0.120, hl: false }
+        {
+          c: "India (HS 620630)",
+          mfn: "12.0%",
+          pref: ftaOn ? "EU-India FTA (0%, expected mid-2027)" : "12% MFN modeled (Reg. 2025/1909)*",
+          rate: ftaOn ? 0.000 : 0.120,
+          hl: true
+        },
+        { c: "Bangladesh (ESI #1: 62.9%)", mfn: "12.0%", pref: "LDC (EBA — duty-free)", rate: 0.000, hl: false },
+        { c: "Viet Nam (ESI #2: 56.6%)",   mfn: "12.0%", pref: "EU–Viet Nam FTA (duty-free)", rate: 0.000, hl: false }
       ];
       document.getElementById("tariff-body").innerHTML = tariffs.map(t => {
         const landed = (price + freight) * (1 + t.rate);
@@ -1203,17 +1322,18 @@
       }).join("");
 
       // 5. Sticky Summary Panel Update
-      document.getElementById("sum-market").textContent = winner.name;
-      document.getElementById("sum-vol").textContent = vol.toLocaleString() + " units";
-      document.getElementById("sum-rev").textContent = fmtUSD(rev);
+      document.getElementById("sum-market").textContent = winner.name === "United States" ? "France (Chosen)" : winner.name;
+      document.getElementById("sum-vol").textContent = sel.vol.toLocaleString() + " units";
+      document.getElementById("sum-rev").textContent = fmtUSD(sel.rev);
 
+      document.getElementById("sum-profit-lbl").textContent = `Y1 Net Profit (${sel.short})`;
       const pEl = document.getElementById("sum-profit");
       const pBox = document.getElementById("kpi-profit-box");
-      pEl.textContent = fmtUSD(profit);
-      pEl.className = "sum-val " + (profit >= 0 ? "good" : "bad");
-      pBox.className = "sum-kpi " + (profit >= 0 ? "" : "bad");
+      pEl.textContent = fmtUSD(sel.prof);
+      pEl.className = "sum-val " + (sel.prof >= 0 ? "good" : "bad");
+      pBox.className = "sum-kpi " + (sel.prof >= 0 ? "" : "bad");
 
-      document.getElementById("sum-be").textContent = isFinite(beUnits) ? beUnits.toLocaleString() + " units" : "N/A";
+      document.getElementById("sum-be").textContent = (isFinite(beUnits) ? beUnits.toLocaleString() + " u" : "N/A") + " · " + (isFinite(bePrice) ? "$" + bePrice.toFixed(2) : "N/A");
 
       const wEl = document.getElementById("sum-worst");
       const wBox = document.getElementById("kpi-worst-box");
