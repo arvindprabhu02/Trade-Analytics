@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HS 620630 Export Business Model — Arvind P (DM271018)</title>
+  <style>
+    :root {
+      --bg: #FAF6F0;
+      --surface: #FFFFFF;
+      --surface-alt: #F4EFE6;
+      --ink: #1B2A4A;
+      --muted: #526071;
+      --border: #E2D9CC;
+      --accent: #C85A32;
+      --accent-soft: #FAEBE6;
+      --teal: #1E6F63;
+      --teal-soft: #E5F4F1;
+      --gold: #C68B2C;
+      --gold-soft: #FDF5E6;
+      --danger: #C53030;
+      --danger-soft: #FEEBEB;
+      --shadow: 0 2px 10px rgba(27, 42, 74, 0.06);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    /* TOP HERO HEADER */
+    .hero {
+      background: linear-gradient(135deg, #16223C 0%, #233860 100%);
+      color: #fff;
+      padding: 26px 28px 22px;
+      border-bottom: 4px solid var(--accent);
+    }
+    .hero-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .hero-kicker {
+      font-size: 0.76rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #F4B98A;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .hero h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .hero-sub {
+      color: #CBD5E1;
+      font-size: 0.92rem;
+      margin-top: 6px;
+    }
+    .student-badge {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 10px;
+      padding: 10px 16px;
+      text-align: right;
+      font-size: 0.84rem;
+    }
+    .student-badge strong { display: block; font-size: 0.96rem; color: #fff; }
+    .student-badge span { color: #CBD5E1; }
+
+    /* STICKY NAVIGATION + LIVE SUMMARY DOCK */
+    .sticky-dock {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 246, 240, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 4px 16px rgba(27,42,74,0.08);
+    }
+    .nav-bar {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      gap: 6px;
+      padding: 10px 24px 6px;
+      overflow-x: auto;
+    }
+    .nav-link {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 99px;
+      white-space: nowrap;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .nav-link:hover { color: var(--ink); background: var(--surface-alt); }
+    .nav-link.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .nav-num {
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      line-height: 18px;
+      text-align: center;
+      border-radius: 50%;
+      background: rgba(200,90,50,0.18);
+      color: var(--accent);
+      font-size: 0.72rem;
+      margin-right: 5px;
+    }
+    .nav-link.active .nav-num { background: var(--accent); color: #fff; }
+
+    .summary-strip {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 6px 24px 11px;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+    }
+    .sum-kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--teal);
+      border-radius: 8px;
+      padding: 7px 11px;
+    }
+    .sum-kpi.warn { border-left-color: var(--gold); }
+    .sum-kpi.bad { border-left-color: var(--danger); background: var(--danger-soft); }
+    .sum-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .sum-val {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-top: 1px;
+    }
+    .sum-val.good { color: var(--teal); }
+    .sum-val.bad { color: var(--danger); }
+
+    /* MAIN CONTAINER & SECTIONS */
+    main {
+      max-width: 1240px;
+      margin: 24px auto 70px;
+      padding: 0 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+    section.step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 132px;
+    }
+    .step-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .step-tag {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: 3px 10px;
+      border-radius: 99px;
+      margin-bottom: 6px;
+    }
+    .step-header h2 {
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .step-header p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .source-pill {
+      font-size: 0.75rem;
+      color: var(--muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    /* LAYOUT GRIDS */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .grid-1-2 { display: grid; grid-template-columns: 1fr 1.45fr; gap: 22px; }
+
+    /* STAT BOXES & CALLOUTS */
+    .metric-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .metric-box .m-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+    .metric-box .m-val {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 3px 0;
+    }
+    .metric-box .m-sub { font-size: 0.8rem; color: var(--muted); }
+    .metric-box.teal { border-top: 3px solid var(--teal); }
+    .metric-box.accent { border-top: 3px solid var(--accent); }
+    .metric-box.gold { border-top: 3px solid var(--gold); }
+    .metric-box.navy { border-top: 3px solid var(--ink); }
+
+    .callout {
+      background: var(--teal-soft);
+      border: 1px solid #B7DDD6;
+      border-left: 4px solid var(--teal);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 0.88rem;
+      margin-top: 14px;
+    }
+    .callout.accent {
+      background: var(--accent-soft);
+      border-color: #EBC4B5;
+      border-left-color: var(--accent);
+    }
+
+    /* TABLES */
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th {
+      background: var(--ink);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    tr:nth-child(even) td { background: #FCFAF6; }
+    tr.highlight td { background: var(--teal-soft) !important; font-weight: 700; color: var(--teal); }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+    /* CONTROLS & SLIDERS */
+    .control-panel {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+    .control-group { margin-bottom: 14px; }
+    .control-group:last-child { margin-bottom: 0; }
+    .control-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 5px;
+    }
+    .control-top label { font-size: 0.85rem; font-weight: 700; color: var(--ink); }
+    .control-top .c-val {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+      height: 6px;
+    }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn:hover { border-color: var(--ink); background: var(--surface-alt); }
+    .btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .btn-reset {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: #EBC4B5;
+      margin-top: 10px;
+    }
+    .btn-reset:hover { background: var(--accent); color: #fff; }
+
+    /* PROGRESS / SCORE BARS */
+    .bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .bar-track {
+      flex: 1;
+      height: 8px;
+      background: #E9E2D6;
+      border-radius: 99px;
+      overflow: hidden;
+      min-width: 60px;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--teal);
+      border-radius: 99px;
+      transition: width 0.2s ease;
+    }
+    .bar-fill.accent { background: var(--accent); }
+    .bar-fill.navy { background: var(--ink); }
+
+    /* PILLS & BADGES */
+    .pill {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 99px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .pill.good { background: var(--teal-soft); color: var(--teal); }
+    .pill.warn { background: var(--gold-soft); color: #8A5A0A; }
+    .pill.bad { background: var(--danger-soft); color: var(--danger); }
+
+    /* NTM CARDS & LOGISTICS FLOW */
+    .ntm-card {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px 14px;
+      background: var(--bg);
+    }
+    .ntm-card.top3 {
+      background: var(--surface);
+      border-left: 4px solid var(--accent);
+    }
+    .ntm-code {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .ntm-title { font-size: 0.92rem; font-weight: 700; color: var(--ink); margin: 2px 0 4px; }
+    .ntm-desc { font-size: 0.82rem; color: var(--muted); }
+
+    .route-flow {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .route-node {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px;
+      position: relative;
+    }
+    .route-step {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--teal);
+      text-transform: uppercase;
+    }
+    .route-node h4 { font-size: 0.9rem; margin: 2px 0 4px; color: var(--ink); }
+    .route-node p { font-size: 0.79rem; color: var(--muted); }
+
+    /* SVG CHART CONTAINERS */
+    .chart-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .chart-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    footer {
+      max-width: 1240px;
+      margin: 0 auto 40px;
+      padding: 16px 24px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media (max-width: 960px) {
+      .summary-strip { grid-template-columns: repeat(3, 1fr); }
+      .grid-2, .grid-3, .grid-4, .grid-1-2, .route-flow { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO HEADER -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-kicker">Trade Analytics · Interactive Export Business Model</div>
+        <h1>Women's Woven Cotton Blouses &amp; Kurtis (HS 620630)</h1>
+        <p class="hero-sub">Evidence-based India → France export plan built on ITC Trade Map (2025) &amp; ITC Market Access Map (2026)</p>
+      </div>
+      <div class="student-badge">
+        <strong>Arvind P</strong>
+        <span>Roll No: DM271018 · Textiles &amp; Apparel</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- STICKY NAVIGATION + LIVE SUMMARY PANEL -->
+  <div class="sticky-dock">
+    <nav class="nav-bar" aria-label="Model Steps">
+      <a class="nav-link active" href="#product"><span class="nav-num">1</span>Product &amp; Code</a>
+      <a class="nav-link" href="#edge"><span class="nav-num">2</span>India's Edge</a>
+      <a class="nav-link" href="#market"><span class="nav-num">3</span>Market Choice</a>
+      <a class="nav-link" href="#volume"><span class="nav-num">4</span>How Much</a>
+      <a class="nav-link" href="#money"><span class="nav-num">5</span>Money &amp; Risk</a>
+      <a class="nav-link" href="#access"><span class="nav-num">6</span>Access &amp; Plan</a>
+    </nav>
+    <div class="summary-strip" aria-live="polite">
+      <div class="sum-kpi"><div class="sum-label">Chosen Market</div><div class="sum-val" id="sum-market">France</div></div>
+      <div class="sum-kpi"><div class="sum-label">Y1 Volume</div><div class="sum-val" id="sum-vol">33,000 units</div></div>
+      <div class="sum-kpi"><div class="sum-label">Y1 Revenue</div><div class="sum-val" id="sum-rev">$297,000</div></div>
+      <div class="sum-kpi" id="kpi-profit-box"><div class="sum-label">Y1 Net Profit</div><div class="sum-val good" id="sum-profit">$47,400</div></div>
+      <div class="sum-kpi warn"><div class="sum-label">Break-Even</div><div class="sum-val" id="sum-be">16,072 units</div></div>
+      <div class="sum-kpi" id="kpi-worst-box"><div class="sum-label">Worst-Case Profit</div><div class="sum-val good" id="sum-worst">$9,278</div></div>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- ======================================================= -->
+    <!-- STEP 1: PRODUCT AND CODE                                -->
+    <!-- ======================================================= -->
+    <section id="product" class="step-card">
+      <div class="step-header">
+        <div>
+          <span class="step-tag">Step 1 · Product &amp; Code</span>
+          <h2>What Exactly Are We Exporting?</h2>
+          <p>Woven cotton women's blouses, shirts, and boutique kurtis targeting European spring/summer &amp; resort fashion.</p>
+        </div>
+        <span class="source-pill">HS Rev. 2022 · ITC Trade Map 2025</span>
+      </div>
+
+      <div class="grid-4">
+        <div class="metric-box navy">
+          <div class="m-label">HS 6-Digit Code</div>
+          <div class="m-val">620630</div>
+          <div class="m-sub">Women's/girls' woven cotton blouses, shirts &amp; shirt-blouses (excl. knitted)</div>
+        </div>
+        <div class="metric-box accent">
+          <div class="m-label">EU 10-Digit NTLC</div>
+          <div class="m-val">6206300010 / 90</div>
+          <div class="m-sub">0010: Hand-printed "batik" cotton · 0090: Other woven cotton blouses/kurtis</div>
+        </div>
+        <div class="metric-box teal">
+          <div class="m-label">Global Market (2025)</div>
+          <div class="m-val">$4.85B</div>
+          <div class="m-sub">World exports (+6% 5Y CAGR); World imports $5.17B (+7% 5Y CAGR)</div>
+        </div>
+        <div class="metric-box gold">
+          <div class="m-label">Sourcing &amp; Unit Spec</div>
+          <div class="m-val">~200g / unit</div>
+          <div class="m-sub">100% woven cotton (1.8m/piece) · Tiruppur, Jaipur &amp; Noida apparel clusters</div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>Product Positioning:</strong> Rather than competing head-on with commodity basic cotton shirts from Bangladesh, this venture focuses on <strong>value-added woven cotton blouses &amp; kurtis</strong> (hand-block prints, light embroidery, breathable organic/BCI cotton) priced in the $9.00 FOB mid-to-upper boutique tier.
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- STEP 2: INDIA'S EDGE                                    -->
+    <!-- ======================================================= -->
+    <section id="edge" class="step-card">
+      <div class="step-header">
+        <div>
+          <span class="step-tag">Step 2 · India's Edge</span>
+          <h2>Does India Have a Genuine Competitive Advantage?</h2>
+          <p>India ranks #2 globally with an RCA of 7.73 and a 22% unit-value cost edge over the world average.</p>
+        </div>
+        <span class="source-pill">ITC Trade Map 2025 · World &amp; Bilateral Exports</span>
+      </div>
+
+      <div class="grid-4" style="margin-bottom: 20px;">
+        <div class="metric-box navy">
+          <div class="m-label">India 2025 Exports</div>
+          <div class="m-val">$657.40M</div>
+          <div class="m-sub">93.19M units exported · +9% 5Y CAGR</div>
+        </div>
+        <div class="metric-box teal">
+          <div class="m-label">World Share &amp; Rank</div>
+          <div class="m-val">#2 · 13.55%</div>
+          <div class="m-sub">Behind only China ($766.7M, 0% 5Y growth)</div>
+        </div>
+        <div class="metric-box accent">
+          <div class="m-label">Competitiveness (RCA)</div>
+          <div class="m-val">7.73</div>
+          <div class="m-sub">($657.4M/$446.6B) ÷ ($4.85B/$25.47T) &gt; 1</div>
+        </div>
+        <div class="metric-box gold">
+          <div class="m-label">India vs. World UV</div>
+          <div class="m-val">$7.05 / unit</div>
+          <div class="m-sub">~$35.3k/t vs. $45.3k/t world avg (-22% edge)</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="chart-box">
+          <div class="chart-title">Top 4 Global Exporters of HS 620630 (2025, USD Millions)</div>
+          <div id="exporters-bars"></div>
+          <p style="font-size:0.78rem; color:var(--muted); margin-top:10px;">
+            Note: While India's global average is $7.05/unit, Indian exporters already realize <strong>$9.02/unit</strong> in France (~$45.1k/ton), proving buyers pay a premium for Indian woven cotton design.
+          </p>
+        </div>
+        <div>
+          <table>
+            <thead>
+              <tr>
+                <th>Top 3 Rivals</th>
+                <th class="num">2025 Exports</th>
+                <th class="num">5Y Gr.</th>
+                <th class="num">ESI vs. India</th>
+                <th>Competitive Read</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>China (#1)</strong></td>
+                <td class="num">$766.7M</td>
+                <td class="num">0%</td>
+                <td class="num"><strong>55.35%</strong></td>
+                <td>Stagnant growth; pays 12% MFN duty in EU</td>
+              </tr>
+              <tr>
+                <td><strong>Bangladesh (#3)</strong></td>
+                <td class="num">$439.1M</td>
+                <td class="num">+10%</td>
+                <td class="num"><strong>63.61%</strong></td>
+                <td>Highest destination overlap; 0% EU LDC duty</td>
+              </tr>
+              <tr>
+                <td><strong>Italy (#4)</strong></td>
+                <td class="num">$359.0M</td>
+                <td class="num">+13%</td>
+                <td class="num"><strong>52.15%</strong></td>
+                <td>Luxury tier ($182.6k/t); non-competing price band</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="callout accent">
+            <strong>Export Similarity (Finger-Kreinin ESI):</strong> Bangladesh (63.6%) is India's sharpest head-to-head rival in EU/US markets, making design differentiation and EU GSP (REX) compliance essential.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- STEP 3: MARKET CHOICE                                   -->
+    <!-- ======================================================= -->
+    <section id="market" class="step-card">
+      <div class="step-header">
+        <div>
+          <span class="step-tag">Step 3 · Market Choice</span>
+          <h2>Which Market First, and Is the Choice Robust?</h2>
+          <p>Adjust the four scorecard weights below or test preset weighting schemes to watch the 5-market ranking recalculate live.</p>
+        </div>
+        <span class="source-pill">Min-Max 0–100 Normalization · 2025 Data</span>
+      </div>
+
+      <div class="preset-row">
+        <button class="btn active" onclick="setWeights(30,30,20,20,this)">Base Case (30 / 30 / 20 / 20)</button>
+        <button class="btn" onclick="setWeights(20,35,30,15,this)">Alt 1: Growth &amp; Margin (20 / 35 / 30 / 15)</button>
+        <button class="btn" onclick="setWeights(25,25,25,25,this)">Alt 2: Equal Weights (25 / 25 / 25 / 25)</button>
+        <button class="btn" onclick="setWeights(60,10,10,20,this)">Stress: Size-Heavy (60 / 10 / 10 / 20)</button>
+      </div>
+
+      <div class="grid-1-2">
+        <div class="control-panel">
+          <div class="control-group">
+            <div class="control-top">
+              <label for="w-size">Import Market Size (2025 Value)</label>
+              <span class="c-val" id="w-size-lbl">30%</span>
+            </div>
+            <input type="range" id="w-size" min="0" max="100" value="30" oninput="clearPresets(); recalc();" />
+          </div>
+          <div class="control-group">
+            <div class="control-top">
+              <label for="w-growth">5-Year Import Growth (%)</label>
+              <span class="c-val" id="w-growth-lbl">30%</span>
+            </div>
+            <input type="range" id="w-growth" min="0" max="100" value="30" oninput="clearPresets(); recalc();" />
+          </div>
+          <div class="control-group">
+            <div class="control-top">
+              <label for="w-uv">Import Unit Value ($/ton)</label>
+              <span class="c-val" id="w-uv-lbl">20%</span>
+            </div>
+            <input type="range" id="w-uv" min="0" max="100" value="20" oninput="clearPresets(); recalc();" />
+          </div>
+          <div class="control-group">
+            <div class="control-top">
+              <label for="w-share">India's Proven Market Share (%)</label>
+              <span class="c-val" id="w-share-lbl">20%</span>
+            </div>
+            <input type="range" id="w-share" min="0" max="100" value="20" oninput="clearPresets(); recalc();" />
+          </div>
+          <p style="font-size:0.78rem; color:var(--muted); margin-top:10px;">
+            Sliders automatically normalize to 100%. Every metric is Min-Max scaled (0–100) across the 5 shortlisted importers.
+          </p>
+        </div>
+
+        <div>
+          <table>
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Market</th>
+                <th class="num">Imports</th>
+                <th class="num">5Y Gr.</th>
+                <th class="num">UV ($/t)</th>
+                <th class="num">IN Share</th>
+                <th style="width:160px;">Weighted Score</th>
+              </tr>
+            </thead>
+            <tbody id="scorecard-body"></tbody>
+          </table>
+          <div class="callout" id="market-verdict">
+            <strong>Chosen Market: France (#1)</strong> — Wins across Base (65.8), Growth &amp; Margin (76.1), and Equal (65.7) weights due to +14% 5Y growth, top import UV ($49,671/t), and 28.2% Indian share.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- STEP 4: HOW MUCH (VOLUME & TOP-DOWN SANITY CHECK)       -->
+    <!-- ======================================================= -->
+    <section id="volume" class="step-card">
+      <div class="step-header">
+        <div>
+          <span class="step-tag">Step 4 · How Much</span>
+          <h2>Year 1 Volume: Bottom-Up Capacity vs. Top-Down Market Reality</h2>
+          <p>Change weekly output, supply weeks, or FOB price to verify our plan stays a realistic slice of the target market.</p>
+        </div>
+        <span class="source-pill">Bottom-Up ↔ Top-Down Cross-Check</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="control-panel">
+          <div class="control-group">
+            <div class="control-top">
+              <label for="in-upw">Weekly Production Capacity (Units / Week)</label>
+              <span class="c-val" id="in-upw-lbl">750 units</span>
+            </div>
+            <input type="range" id="in-upw" min="200" max="2000" step="50" value="750" oninput="recalc()" />
+            <div style="font-size:0.76rem; color:var(--muted);">Base: 1 dedicated stitching line (150 units/day × 5 days)</div>
+          </div>
+          <div class="control-group">
+            <div class="control-top">
+              <label for="in-wks">Active Supply Weeks per Year</label>
+              <span class="c-val" id="in-wks-lbl">44 weeks</span>
+            </div>
+            <input type="range" id="in-wks" min="20" max="52" step="1" value="44" oninput="recalc()" />
+            <div style="font-size:0.76rem; color:var(--muted);">Aligned to EU Spring/Summer &amp; Autumn/Winter collection drops</div>
+          </div>
+          <div class="control-group">
+            <div class="control-top">
+              <label for="in-price">FOB Selling Price ($ / Unit)</label>
+              <span class="c-val" id="in-price-lbl">$9.00</span>
+            </div>
+            <input type="range" id="in-price" min="6.50" max="14.00" step="0.10" value="9.00" oninput="recalc()" />
+            <div style="font-size:0.76rem; color:var(--muted);">Anchored to India's 2025 Trade Map realized UV in France ($9.02/unit)</div>
+          </div>
+          <button class="btn btn-reset" onclick="resetFinancials()">Reset Volume &amp; Financial Inputs to Base Plan</button>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <div class="grid-2">
+            <div class="metric-box navy">
+              <div class="m-label">Bottom-Up Annual Volume</div>
+              <div class="m-val" id="vol-annual">33,000 units</div>
+              <div class="m-sub" id="vol-formula">750 units/wk × 44 weeks (~6.6 metric tons)</div>
+            </div>
+            <div class="metric-box teal">
+              <div class="m-label">Year 1 FOB Revenue</div>
+              <div class="m-val" id="vol-rev">$297,000</div>
+              <div class="m-sub" id="vol-rev-sub">At $9.00 FOB per unit</div>
+            </div>
+          </div>
+
+          <div class="chart-box">
+            <div class="chart-title">Top-Down Market Capture Sanity Check</div>
+            <div style="font-size:1.15rem; font-weight:800; color:var(--teal);" id="td-share-big">0.077% of France's $387.64M imports</div>
+            <div class="bar-wrap" style="margin:8px 0;">
+              <div class="bar-track" style="height:12px;">
+                <div class="bar-fill" id="td-bar" style="width:15%;"></div>
+              </div>
+              <span style="font-size:0.78rem; font-weight:700; color:var(--muted);" id="td-status">Conservative &amp; Realistic</span>
+            </div>
+            <p style="font-size:0.82rem; color:var(--muted);" id="td-detail">
+              Target market imports: $387.64M/yr. India already exports $57.36M (6.36M units) of HS 620630 to France — our Year 1 plan equals just 0.52% of India's existing France flow.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- STEP 5: MONEY AND RISK                                  -->
+    <!-- ======================================================= -->
+    <section id="money" class="step-card">
+      <div class="step-header">
+        <div>
+          <span class="step-tag">Step 5 · Money &amp; Risk</span>
+          <h2>Unit Economics, Break-Even &amp; Pessimistic Stress Tests</h2>
+          <p>Test variable cost inflation, fixed overhead changes, and two adverse scenarios to verify downside resilience.</p>
+        </div>
+        <span class="source-pill">AEPC / Cluster Cost Benchmarks</span>
+      </div>
+
+      <div class="grid-1-2" style="margin-bottom:20px;">
+        <div class="control-panel">
+          <div class="control-group">
+            <div class="control-top">
+              <label for="in-cost">Variable Cost per Unit ($)</label>
+              <span class="c-val" id="in-cost-lbl">$6.20</span>
+            </div>
+            <input type="range" id="in-cost" min="4.00" max="10.00" step="0.10" value="6.20" oninput="recalc()" />
+            <div style="font-size:0.76rem; color:var(--muted);">Base: Fabric $3.42 · CMT/embroidery $1.85 · French labels/pack $0.53 · Haulage/CHA $0.40</div>
+          </div>
+          <div class="control-group">
+            <div class="control-top">
+              <label for="in-fixed">Annual Fixed Costs ($)</label>
+              <span class="c-val" id="in-fixed-lbl">$45,000</span>
+            </div>
+            <input type="range" id="in-fixed" min="15000" max="100000" step="2500" value="45000" oninput="recalc()" />
+            <div style="font-size:0.76rem; color:var(--muted);">Base: REACH/OEKO-TEX labs $6.5K · Paris fair/samples $14K · IEC/AEPC/QA $18.5K · WC/FX $6K</div>
+          </div>
+
+          <div class="grid-2" style="margin-top:14px; gap:10px;">
+            <div class="metric-box teal" style="padding:10px 12px;">
+              <div class="m-label">Contribution Margin</div>
+              <div class="m-val" style="font-size:1.2rem;" id="cm-val">$2.80 / u</div>
+              <div class="m-sub" id="cm-pct">31.1% of FOB</div>
+            </div>
+            <div class="metric-box gold" style="padding:10px 12px;">
+              <div class="m-label">Break-Even Load</div>
+              <div class="m-val" style="font-size:1.2rem;" id="be-pct">48.7%</div>
+              <div class="m-sub" id="be-rev">$144,648 rev</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-box">
+          <div class="chart-title">Live Break-Even Chart (Revenue vs. Total Cost)</div>
+          <svg id="be-svg" viewBox="0 0 560 215" style="width:100%; height:auto; display:block;"></svg>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Year 1 Scenario</th>
+            <th>Stress Assumptions</th>
+            <th class="num">Volume</th>
+            <th class="num">Revenue</th>
+            <th class="num">Net Profit</th>
+            <th class="num">Net Margin</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="stress-body"></tbody>
+      </table>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- STEP 6: ACCESS AND PLAN                                 -->
+    <!-- ======================================================= -->
+    <section id="access" class="step-card">
+      <div class="step-header">
+        <div>
+          <span class="step-tag">Step 6 · Access &amp; Plan</span>
+          <h2>Can We Get In? Tariffs, NTMs, Trade Remedies, Logistics &amp; Plan B</h2>
+          <p>France is open with 0 trade remedies, a 2.4% EU GSP tariff advantage over China, and 6 manageable TBT requirements.</p>
+        </div>
+        <span class="source-pill">ITC Market Access Map 2026 · EU MarketAccess</span>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:20px;">
+        <div>
+          <h3 style="font-size:0.96rem; margin-bottom:8px; color:var(--ink);">Customs Tariffs: India vs. 2 Rivals (France, HS 620630)</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Exporter → France</th>
+                <th class="num">MFN</th>
+                <th>Preferential</th>
+                <th class="num">Applied Duty</th>
+                <th class="num">Landed Cost*</th>
+              </tr>
+            </thead>
+            <tbody id="tariff-body"></tbody>
+          </table>
+          <p style="font-size:0.76rem; color:var(--muted); margin-top:6px;">
+            *Illustrative duty-paid landed price at current FOB slider (<span id="landed-fob">$9.00</span>) + $0.65 ocean freight/insurance.
+          </p>
+          <div class="callout" style="margin-top:12px;">
+            <strong>Trade Remedies (MacMap 2026): NONE.</strong> Zero active anti-dumping, countervailing, or safeguard measures apply to Indian HS 620630 entering France.
+          </div>
+        </div>
+
+        <div>
+          <h3 style="font-size:0.96rem; margin-bottom:8px; color:var(--ink);">Non-Tariff Measures: 6 Total (All Chapter B / TBT · 0 SPS)</h3>
+          <div style="display:grid; gap:9px;">
+            <div class="ntm-card top3">
+              <div class="ntm-code">Top 1 · B22 Restricted Substances (TBT)</div>
+              <div class="ntm-title">EU REACH Chemical &amp; Azo-Dye Compliance</div>
+              <div class="ntm-desc">Strict caps on banned azo colorants, formaldehyde, and nickel; requires pre-shipment accredited lab test certificate.</div>
+            </div>
+            <div class="ntm-card top3">
+              <div class="ntm-code">Top 2 · B31 Labelling Requirements (TBT)</div>
+              <div class="ntm-title">EU Regulation 1007/2011 French Textile Labelling</div>
+              <div class="ntm-desc">Permanent sewn-in labels stating fiber composition (100% Coton), country of origin, and care symbols in French.</div>
+            </div>
+            <div class="ntm-card top3">
+              <div class="ntm-code">Top 3 · B82 / B83 Testing &amp; Certification (TBT)</div>
+              <div class="ntm-title">GPSR Product Safety &amp; EU REX Origin Registration</div>
+              <div class="ntm-desc">Mandatory conformity testing plus Registered Exporter (REX) self-certification to unlock the 9.60% GSP tariff.</div>
+            </div>
+          </div>
+          <p style="font-size:0.78rem; color:var(--muted); margin-top:8px;">
+            Remaining 3 EU TBT measures in MacMap: <strong>B7</strong> (Product quality/safety), <strong>B84</strong> (Customs inspection), and companion conformity rules — all covered by the $6,500 annual testing budget.
+          </p>
+        </div>
+      </div>
+
+      <h3 style="font-size:0.96rem; margin-bottom:6px; color:var(--ink);">Logistics Route &amp; Execution Flow</h3>
+      <div class="route-flow">
+        <div class="route-node">
+          <div class="route-step">Stage 1 · Production</div>
+          <h4>Tiruppur / Jaipur</h4>
+          <p>Woven cotton sourcing, block-print/embroidery, French care labels &amp; REACH batch QA.</p>
+        </div>
+        <div class="route-node">
+          <div class="route-step">Stage 2 · Export Gate</div>
+          <h4>Nhava Sheva / Chennai</h4>
+          <p>CHA clearance, AEPC RCMC &amp; EU REX invoice declaration for 9.60% GSP duty.</p>
+        </div>
+        <div class="route-node">
+          <div class="route-step">Stage 3 · Sea Transit</div>
+          <h4>Port of Le Havre</h4>
+          <p>28–34 days LCL/FCL ocean freight (Chennai/Delhi → Paris CDG 4–5 day air backup).</p>
+        </div>
+        <div class="route-node">
+          <div class="route-step">Stage 4 · Buyer DC</div>
+          <h4>Paris / Lyon Boutiques</h4>
+          <p>Delivered to French multi-brand wholesalers &amp; resortwear chains ahead of SS/AW drops.</p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:18px;">
+        <div class="callout accent" style="margin-top:0;">
+          <strong>Key Risks:</strong> (1) Bangladesh's 0% LDC duty undercuts basic commodity shirts by 9.6% on tariff; (2) Red Sea routing can extend ocean transit by 10–14 days; (3) INR/EUR FX swings.
+        </div>
+        <div class="callout" style="margin-top:0;">
+          <strong>Alternative Plan (Plan B):</strong> Focus strictly on design-led hand-printed/embroidered kurtis ($9+ FOB), ship 3 weeks early with a 10% air-freight buffer, and pivot excess capacity to <strong>Germany (#2, $471.7M)</strong> under identical EU rules.
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div><strong>Arvind P (DM271018)</strong> · Trade Analytics Individual Assignment · HS 620630 Women's Woven Cotton Blouses &amp; Kurtis</div>
+    <div>Data Sources: ITC Trade Map (2025) &amp; ITC Market Access Map (2026) · All calculations run live in browser</div>
+  </footer>
+
+  <script>
+    const markets = [
+      { name: "France",         imports: 387.64, growth: 14, uv: 49671, share: 28.15, indiaExp: 57.36, indiaUV: 9.02 },
+      { name: "Germany",        imports: 471.67, growth: 6,  uv: 49317, share: 24.39, indiaExp: 51.55, indiaUV: 6.40 },
+      { name: "United States",  imports: 779.58, growth: -1, uv: 33004, share: 37.13, indiaExp: 203.14, indiaUV: 8.20 },
+      { name: "United Kingdom", imports: 199.96, growth: 6,  uv: 40941, share: 38.16, indiaExp: 67.45, indiaUV: 7.19 },
+      { name: "Spain",          imports: 345.10, growth: 11, uv: 39581, share: 23.74, indiaExp: 53.01, indiaUV: 6.15 }
+    ];
+
+    const topExporters = [
+      { name: "China (#1)",      val: 766.67, color: "#1B2A4A" },
+      { name: "India (#2)",      val: 657.40, color: "#C85A32" },
+      { name: "Bangladesh (#3)", val: 439.07, color: "#64748B" },
+      { name: "Italy (#4)",      val: 358.98, color: "#94A3B8" }
+    ];
+
+    // Render static Top 4 Exporters bar chart
+    document.getElementById("exporters-bars").innerHTML = topExporters.map(e => `
+      <div style="margin-bottom:10px;">
+        <div style="display:flex; justify-content:space-between; font-size:0.83rem; font-weight:700; margin-bottom:3px;">
+          <span>${e.name}</span><span>$${e.val.toFixed(1)}M</span>
+        </div>
+        <div class="bar-track" style="height:12px;">
+          <div style="height:100%; width:${(e.val/800)*100}%; background:${e.color}; border-radius:99px;"></div>
+        </div>
+      </div>
+    `).join("");
+
+    function norm(v, mn, mx) { return mx === mn ? 50 : ((v - mn) / (mx - mn)) * 100; }
+    function fmtUSD(n) { return (n < 0 ? "-$" : "$") + Math.abs(Math.round(n)).toLocaleString(); }
+
+    function clearPresets() {
+      document.querySelectorAll(".preset-row .btn").forEach(b => b.classList.remove("active"));
+    }
+
+    function setWeights(s, g, u, h, btn) {
+      document.getElementById("w-size").value = s;
+      document.getElementById("w-growth").value = g;
+      document.getElementById("w-uv").value = u;
+      document.getElementById("w-share").value = h;
+      clearPresets();
+      if (btn) btn.classList.add("active");
+      recalc();
+    }
+
+    function resetFinancials() {
+      document.getElementById("in-upw").value = 750;
+      document.getElementById("in-wks").value = 44;
+      document.getElementById("in-price").value = 9.00;
+      document.getElementById("in-cost").value = 6.20;
+      document.getElementById("in-fixed").value = 45000;
+      recalc();
+    }
+
+    function renderBreakEvenSVG(vol, price, cost, fixed, beUnits) {
+      const svg = document.getElementById("be-svg");
+      const maxUnits = Math.max(vol * 1.25, isFinite(beUnits) ? Math.min(beUnits * 1.35, vol * 2.5) : vol * 1.5, 10000);
+      const maxDollar = Math.max(maxUnits * price, fixed + maxUnits * cost) * 1.1;
+
+      const padL = 56, padR = 20, padT = 16, padB = 34;
+      const W = 560, H = 215;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+
+      const xPos = u => padL + (u / maxUnits) * plotW;
+      const yPos = d => padT + plotH - (d / maxDollar) * plotH;
+
+      const revEndY = yPos(maxUnits * price);
+      const costStartY = yPos(fixed);
+      const costEndY = yPos(fixed + maxUnits * cost);
+
+      const curX = xPos(vol);
+      const curRevY = yPos(vol * price);
+      const curCostY = yPos(fixed + vol * cost);
+
+      let beMarker = "";
+      if (isFinite(beUnits) && beUnits > 0 && beUnits <= maxUnits) {
+        const bx = xPos(beUnits), by = yPos(beUnits * price);
+        beMarker = `
+          <line x1="${bx}" y1="${by}" x2="${bx}" y2="${padT + plotH}" stroke="#C68B2C" stroke-dasharray="4,3" stroke-width="1.5"/>
+          <circle cx="${bx}" cy="${by}" r="5" fill="#C68B2C" stroke="#fff" stroke-width="1.5"/>
+          <text x="${Math.min(bx + 6, W - 125)}" y="${Math.max(by - 8, 22)}" font-size="10.5" font-weight="700" fill="#8A5A0A">BE: ${beUnits.toLocaleString()} u</text>
+        `;
+      }
+
+      svg.innerHTML = `
+        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="#CBD5E1" stroke-width="1.2"/>
+        <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#CBD5E1" stroke-width="1.2"/>
+        <text x="${padL - 8}" y="${padT + 5}" text-anchor="end" font-size="10" fill="#526071">$${Math.round(maxDollar/1000)}k</text>
+        <text x="${padL - 8}" y="${padT + plotH/2}" text-anchor="end" font-size="10" fill="#526071">$${Math.round(maxDollar/2000)}k</text>
+        <text x="${padL - 8}" y="${padT + plotH}" text-anchor="end" font-size="10" fill="#526071">$0</text>
+        <text x="${padL}" y="${H - 10}" font-size="10" fill="#526071">0</text>
+        <text x="${xPos(maxUnits/2)}" y="${H - 10}" text-anchor="middle" font-size="10" fill="#526071">${Math.round(maxUnits/2000)}k units</text>
+        <text x="${W - padR}" y="${H - 10}" text-anchor="end" font-size="10" fill="#526071">${Math.round(maxUnits/1000)}k units</text>
+
+        <!-- Revenue Line -->
+        <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${revEndY}" stroke="#1E6F63" stroke-width="2.6"/>
+        <!-- Total Cost Line -->
+        <line x1="${padL}" y1="${costStartY}" x2="${W - padR}" y2="${costEndY}" stroke="#C85A32" stroke-width="2.6"/>
+        <!-- Current Volume Vertical -->
+        <line x1="${curX}" y1="${padT}" x2="${curX}" y2="${padT + plotH}" stroke="#1B2A4A" stroke-dasharray="3,3" stroke-width="1.3"/>
+        <circle cx="${curX}" cy="${curRevY}" r="4.5" fill="#1E6F63"/>
+        <circle cx="${curX}" cy="${curCostY}" r="4.5" fill="#C85A32"/>
+        ${beMarker}
+
+        <!-- Legend -->
+        <rect x="${padL + 10}" y="${padT}" width="10" height="3" fill="#1E6F63"/>
+        <text x="${padL + 25}" y="${padT + 4}" font-size="10" font-weight="700" fill="#1E6F63">Revenue</text>
+        <rect x="${padL + 84}" y="${padT}" width="10" height="3" fill="#C85A32"/>
+        <text x="${padL + 99}" y="${padT + 4}" font-size="10" font-weight="700" fill="#C85A32">Total Cost</text>
+        <text x="${curX}" y="${padT + 12}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1B2A4A">Plan (${(vol/1000).toFixed(1)}k)</text>
+      `;
+    }
+
+    function recalc() {
+      // 1. Scorecard Calculation
+      let ws = +document.getElementById("w-size").value;
+      let wg = +document.getElementById("w-growth").value;
+      let wu = +document.getElementById("w-uv").value;
+      let wh = +document.getElementById("w-share").value;
+      let sumW = ws + wg + wu + wh || 1;
+      let nw = [ws/sumW, wg/sumW, wu/sumW, wh/sumW];
+
+      document.getElementById("w-size-lbl").textContent = Math.round(nw[0]*100) + "%";
+      document.getElementById("w-growth-lbl").textContent = Math.round(nw[1]*100) + "%";
+      document.getElementById("w-uv-lbl").textContent = Math.round(nw[2]*100) + "%";
+      document.getElementById("w-share-lbl").textContent = Math.round(nw[3]*100) + "%";
+
+      const mn = {
+        imp: Math.min(...markets.map(m => m.imports)),
+        gr:  Math.min(...markets.map(m => m.growth)),
+        uv:  Math.min(...markets.map(m => m.uv)),
+        sh:  Math.min(...markets.map(m => m.share))
+      };
+      const mx = {
+        imp: Math.max(...markets.map(m => m.imports)),
+        gr:  Math.max(...markets.map(m => m.growth)),
+        uv:  Math.max(...markets.map(m => m.uv)),
+        sh:  Math.max(...markets.map(m => m.share))
+      };
+
+      const scored = markets.map(m => ({
+        ...m,
+        score: norm(m.imports, mn.imp, mx.imp)*nw[0] +
+               norm(m.growth,  mn.gr,  mx.gr)*nw[1] +
+               norm(m.uv,      mn.uv,  mx.uv)*nw[2] +
+               norm(m.share,   mn.sh,  mx.sh)*nw[3]
+      })).sort((a, b) => b.score - a.score);
+
+      const winner = scored[0];
+      document.getElementById("scorecard-body").innerHTML = scored.map((m, i) => `
+        <tr class="${i === 0 ? 'highlight' : ''}">
+          <td>#${i+1}</td>
+          <td>${m.name}</td>
+          <td class="num">$${m.imports.toFixed(1)}M</td>
+          <td class="num">${m.growth > 0 ? '+' : ''}${m.growth}%</td>
+          <td class="num">$${m.uv.toLocaleString()}</td>
+          <td class="num">${m.share.toFixed(1)}%</td>
+          <td>
+            <div class="bar-wrap">
+              <div class="bar-track"><div class="bar-fill ${i===0?'':'navy'}" style="width:${Math.min(100, m.score)}%"></div></div>
+              <span style="min-width:32px; text-align:right; font-weight:700;">${m.score.toFixed(1)}</span>
+            </div>
+          </td>
+        </tr>
+      `).join("");
+
+      document.getElementById("market-verdict").innerHTML =
+        `<strong>Chosen Market: ${winner.name} (#1, Score ${winner.score.toFixed(1)})</strong> — Imports: $${winner.imports.toFixed(1)}M | 5Y Growth: ${winner.growth > 0 ? '+' : ''}${winner.growth}% | Unit Value: $${winner.uv.toLocaleString()}/ton | India Share: ${winner.share.toFixed(1)}%.`;
+
+      // 2. Volume & Financials
+      const upw   = +document.getElementById("in-upw").value;
+      const wks   = +document.getElementById("in-wks").value;
+      const price = +document.getElementById("in-price").value;
+      const cost  = +document.getElementById("in-cost").value;
+      const fixed = +document.getElementById("in-fixed").value;
+
+      document.getElementById("in-upw-lbl").textContent = upw.toLocaleString() + " units";
+      document.getElementById("in-wks-lbl").textContent = wks + " weeks";
+      document.getElementById("in-price-lbl").textContent = "$" + price.toFixed(2);
+      document.getElementById("in-cost-lbl").textContent = "$" + cost.toFixed(2);
+      document.getElementById("in-fixed-lbl").textContent = fmtUSD(fixed);
+
+      const vol = upw * wks;
+      const rev = vol * price;
+      const cm = price - cost;
+      const profit = (vol * cm) - fixed;
+      const margin = rev > 0 ? (profit / rev) * 100 : 0;
+      const beUnits = cm > 0 ? Math.ceil(fixed / cm) : Infinity;
+      const beRev = isFinite(beUnits) ? beUnits * price : Infinity;
+
+      document.getElementById("vol-annual").textContent = vol.toLocaleString() + " units";
+      document.getElementById("vol-formula").textContent = `${upw.toLocaleString()} units/wk × ${wks} weeks (~${(vol*0.0002).toFixed(1)} metric tons)`;
+      document.getElementById("vol-rev").textContent = fmtUSD(rev);
+      document.getElementById("vol-rev-sub").textContent = `At $${price.toFixed(2)} FOB per unit`;
+
+      // Top-down share check
+      const tdShare = (rev / (winner.imports * 1e6)) * 100;
+      const indiaFlowShare = (rev / (winner.indiaExp * 1e6)) * 100;
+      document.getElementById("td-share-big").textContent = `${tdShare.toFixed(3)}% of ${winner.name}'s $${winner.imports.toFixed(2)}M imports`;
+      document.getElementById("td-bar").style.width = Math.min(100, tdShare * 200) + "%";
+      document.getElementById("td-status").textContent = tdShare <= 0.25 ? "Conservative & Realistic" : (tdShare <= 0.6 ? "Ambitious Year 1" : "High Share — Verify Capacity");
+      document.getElementById("td-detail").textContent =
+        `Target market imports: $${winner.imports.toFixed(2)}M/yr. India already exports $${winner.indiaExp.toFixed(2)}M of HS 620630 to ${winner.name} — this Year 1 plan equals ${indiaFlowShare.toFixed(2)}% of India's existing ${winner.name} flow.`;
+
+      // Unit economics & break-even
+      document.getElementById("cm-val").textContent = (cm < 0 ? "-$" : "$") + Math.abs(cm).toFixed(2) + " / u";
+      document.getElementById("cm-pct").textContent = `${((cm/price)*100).toFixed(1)}% of FOB`;
+      document.getElementById("be-pct").textContent = isFinite(beUnits) ? ((beUnits/vol)*100).toFixed(1) + "%" : "N/A";
+      document.getElementById("be-rev").textContent = isFinite(beRev) ? `${fmtUSD(beRev)} rev` : "Negative CM";
+
+      renderBreakEvenSVG(vol, price, cost, fixed, beUnits);
+
+      // 3. Stress Tests
+      const s1Vol = Math.round(vol * 0.90), s1Price = price * 0.90;
+      const s1Rev = s1Vol * s1Price, s1Prof = s1Vol * (s1Price - cost) - fixed;
+
+      const s2Vol = Math.round(vol * 0.80), s2Cost = cost * 1.12;
+      const s2Rev = s2Vol * price, s2Prof = s2Vol * (price - s2Cost) - fixed;
+
+      const worstProf = Math.min(s1Prof, s2Prof);
+      const pill = p => p >= 0 ? `<span class="pill good">Profitable</span>` : `<span class="pill bad">Loss</span>`;
+
+      document.getElementById("stress-body").innerHTML = `
+        <tr class="highlight">
+          <td>Base Case</td>
+          <td>${upw.toLocaleString()}/wk × ${wks} wks @ $${price.toFixed(2)} FOB, $${cost.toFixed(2)} cost</td>
+          <td class="num">${vol.toLocaleString()}</td>
+          <td class="num">${fmtUSD(rev)}</td>
+          <td class="num">${fmtUSD(profit)}</td>
+          <td class="num">${margin.toFixed(1)}%</td>
+          <td>${pill(profit)}</td>
+        </tr>
+        <tr>
+          <td><strong>Stress 1: Tariff / Price Squeeze</strong></td>
+          <td>Bangladesh 0% duty forces -10% FOB ($${s1Price.toFixed(2)}) &amp; -10% volume</td>
+          <td class="num">${s1Vol.toLocaleString()}</td>
+          <td class="num">${fmtUSD(s1Rev)}</td>
+          <td class="num">${fmtUSD(s1Prof)}</td>
+          <td class="num">${((s1Prof/s1Rev)*100).toFixed(1)}%</td>
+          <td>${pill(s1Prof)}</td>
+        </tr>
+        <tr>
+          <td><strong>Stress 2: Cost &amp; Supply Shock</strong></td>
+          <td>Cotton/freight spike (+12% cost = $${s2Cost.toFixed(2)}) &amp; -20% volume</td>
+          <td class="num">${s2Vol.toLocaleString()}</td>
+          <td class="num">${fmtUSD(s2Rev)}</td>
+          <td class="num">${fmtUSD(s2Prof)}</td>
+          <td class="num">${((s2Prof/s2Rev)*100).toFixed(1)}%</td>
+          <td>${pill(s2Prof)}</td>
+        </tr>
+      `;
+
+      // 4. Dynamic Landed Cost Table in Step 6
+      const freight = 0.65;
+      document.getElementById("landed-fob").textContent = "$" + price.toFixed(2);
+      const tariffs = [
+        { c: "India (HS 620630)", mfn: "12.0%", pref: "GSP (REX)", rate: 0.096, hl: true },
+        { c: "Bangladesh (Rival)", mfn: "12.0%", pref: "LDC (EBA)", rate: 0.000, hl: false },
+        { c: "China (Rival)",      mfn: "12.0%", pref: "None",      rate: 0.120, hl: false }
+      ];
+      document.getElementById("tariff-body").innerHTML = tariffs.map(t => {
+        const landed = (price + freight) * (1 + t.rate);
+        return `
+          <tr class="${t.hl ? 'highlight' : ''}">
+            <td>${t.c}</td>
+            <td class="num">${t.mfn}</td>
+            <td>${t.pref}</td>
+            <td class="num">${(t.rate*100).toFixed(2)}%</td>
+            <td class="num">$${landed.toFixed(2)}</td>
+          </tr>
+        `;
+      }).join("");
+
+      // 5. Sticky Summary Panel Update
+      document.getElementById("sum-market").textContent = winner.name;
+      document.getElementById("sum-vol").textContent = vol.toLocaleString() + " units";
+      document.getElementById("sum-rev").textContent = fmtUSD(rev);
+
+      const pEl = document.getElementById("sum-profit");
+      const pBox = document.getElementById("kpi-profit-box");
+      pEl.textContent = fmtUSD(profit);
+      pEl.className = "sum-val " + (profit >= 0 ? "good" : "bad");
+      pBox.className = "sum-kpi " + (profit >= 0 ? "" : "bad");
+
+      document.getElementById("sum-be").textContent = isFinite(beUnits) ? beUnits.toLocaleString() + " units" : "N/A";
+
+      const wEl = document.getElementById("sum-worst");
+      const wBox = document.getElementById("kpi-worst-box");
+      wEl.textContent = fmtUSD(worstProf);
+      wEl.className = "sum-val " + (worstProf >= 0 ? "good" : "bad");
+      wBox.className = "sum-kpi " + (worstProf >= 0 ? "" : "bad");
+    }
+
+    // Highlight active nav tab on scroll
+    const sections = document.querySelectorAll("section.step-card");
+    const navLinks = document.querySelectorAll(".nav-link");
+    window.addEventListener("scroll", () => {
+      let current = "product";
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 180) current = sec.id;
+      });
+      navLinks.forEach(a => {
+        a.classList.toggle("active", a.getAttribute("href") === "#" + current);
+      });
+    });
+
+    recalc();
+  </script>
+</body>
+</html>
